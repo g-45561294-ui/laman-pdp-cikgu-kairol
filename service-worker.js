@@ -1,4 +1,4 @@
-const CACHE_NAME = "laman-pdp-kairol-v1";
+const CACHE_NAME = "laman-pdp-kairol-upload-v1";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -9,13 +9,8 @@ const CORE_FILES = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_FILES)).then(() => self.skipWaiting()));
 });
-
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
@@ -23,25 +18,22 @@ self.addEventListener("activate", event => {
       .then(() => self.clients.claim())
   );
 });
-
 self.addEventListener("fetch", event => {
-  const request = event.request;
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-
   event.respondWith(
-    caches.match(request).then(cached => {
+    caches.match(req).then(cached => {
       if (cached) return cached;
-      return fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      return fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
         }
-        return response;
+        return res;
       }).catch(() => {
-        if (request.mode === "navigate") return caches.match("./index.html");
+        if (req.mode === "navigate") return caches.match("./index.html");
         throw new Error("Kandungan tidak tersedia di luar talian.");
       });
     })

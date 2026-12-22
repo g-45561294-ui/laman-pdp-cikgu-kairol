@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Laman PdP Individu Guru | Cikgu Kairol",
+  "short_name": "Laman PdP Kairol",
+  "description": "Laman PdP Individu Guru Cikgu Kairol, SK Sungai Rasau, Dalat.",
+  "lang": "ms",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff3bf",
+  "theme_color": "#fff3bf",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
